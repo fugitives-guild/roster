@@ -117,7 +117,7 @@ footer{padding:20px 0;color:var(--soft);font-size:14px;max-width:80ch}
 </main>
 </div>
 <dialog id="dlg" aria-labelledby="dn"></dialog>
-<script src="data.js"></script>
+<script>document.write('<script src="data.js?'+Math.floor(Date.now()/3e5)+'"><\/script>')</script>
 <script>
 // Rename your guild ranks here. 0 is the guild master.
 const RANKS={0:'Guild master',1:'Rank 1',2:'Rank 2',3:'Rank 3',4:'Rank 4',5:'Rank 5',6:'Rank 6'};
@@ -141,6 +141,7 @@ const squish=M.filter(m=>m.ilvl>newest*1.15&&m.gearAt).map(m=>m.gearAt).sort().p
 const order=Object.keys((M.find(m=>m.raid&&Object.keys(m.raid).length)||{raid:{}}).raid);
 const cur=order.find(k=>{const r=D.raids[k];return r&&r.total_bosses>1&&r.normal_bosses_killed+r.heroic_bosses_killed+r.mythic_bosses_killed>0})||order[0];
 const rname=k=>k==='tier-mn-1'?'Midnight season 1 raids':k.split('-').map((w,i)=>i&&['of','the'].includes(w)?w:w[0].toUpperCase()+w.slice(1)).join(' ');
+const slug=s=>s.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'-');
 const best=r=>!r?'':r[3]?r[3]+'/'+r[0]+' Mythic':r[2]?r[2]+'/'+r[0]+' Heroic':r[1]?r[1]+'/'+r[0]+' Normal':'';
 const wkey=m=>{const r=m.raid&&m.raid[cur];return r?r[3]*1e4+r[2]*100+r[1]:0};
 M.forEach((m,i)=>{
@@ -149,7 +150,7 @@ M.forEach((m,i)=>{
  m.W={week:all.filter(r=>+new Date(r.t)>=R),prev:all.filter(r=>+new Date(r.t)<R&&+new Date(r.t)>=R-7*DAY)};
  // gear saved before the game's item levels were lowered
  m.old=!m.ilvl||m.ilvl>newest*1.15||(m.gearAt||'')<=squish;
- m.kw=(m.kills||[]).filter(k=>+new Date(k.t)>=R);
+ m.kw=(m.kills||[]).filter(k=>+new Date(k.t)>=R);m.kc=m.kw.filter(k=>slug(k.r)===cur);
  const last=m.login?+new Date(m.login):Math.max(+new Date(m.gearAt||0),+new Date(m.seen||0),...(m.recent||[]).map(r=>+new Date(r.t)));
  m.active=!m.old&&Date.now()-last<ACTIVE_DAYS*DAY;
  m.low=!m.old&&m.ilvl<newest*.9; // still gearing up: enchants not expected yet
@@ -176,7 +177,7 @@ $('checks').innerHTML=CHECK.map(([k,l])=>`<label class="check"><input type="chec
 const pass=(m,skip)=>(!S.q||m.key.includes(plain(S.q.trim())))&&(!S.role.length||S.role.includes(m.role))&&(!S.cls.length||S.cls.includes(m.cls))&&(!S.spec||m.spec===S.spec)&&(S.min===''||(!m.old&&m.ilvl>=+S.min))&&(S.max===''||(!m.old&&m.ilvl<=+S.max))&&(S.rank===''||m.rank==S.rank)&&(skip==='active'||!S.active||m.active)&&(skip==='miss'||!S.miss||m.miss.length)&&(skip==='holes'||!S.holes||m.holes)&&(skip==='nokeys'||!S.nokeys||!m.W[S.w].length);
 const img=(u,a)=>safe(u)?`<img src="${safe(u)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:'<span class="noimg"></span>';
 const keys=m=>{const k=m.W[S.w];return k.length?`${k.length>=10?'10 or more':k.length} <small>best +${k[0].l}</small>`:'<span class="soft">None</span>'};
-function row(m){return `<tr data-i="${m.i}"><td><button class="who" style="--c:${m.c}">${img(m.img)}<span><b>${esc(m.n)}</b><small>${esc(m.spec||'')} ${esc(m.cls)}</small></span></button></td><td class="c-role">${ROLES[m.role]||''}</td><td>${m.old?'<span class="soft">Outdated</span>':`<span class="il">${m.ilvl}</span>${Date.now()-new Date(m.gearAt)>14*DAY?`<br><small>${Math.floor((Date.now()-new Date(m.gearAt))/DAY)} days old</small>`:""}`}</td><td>${m.old?'':m.low?'<span class="soft">Not checked</span>':m.miss.length?`<span class="warn">${m.miss.length} missing</span>`:'<span>Complete</span>'}</td><td class="c-role">${m.old?'':m.holes?`<span class="warn">${m.holes} empty</span>`:m.gems}</td><td class="c-keys">${keys(m)}</td><td class="c-score">${m.score||'<span class="soft">None</span>'}</td><td class="c-raid">${best(m.raid&&m.raid[cur])||'<span class="soft">None</span>'}${m.kw.length?`<br><small>${m.kw.length} this week</small>`:''}</td><td class="c-rank">${esc(RANKS[m.rank]||'Rank '+m.rank)}</td></tr>`}
+function row(m){return `<tr data-i="${m.i}"><td><button class="who" style="--c:${m.c}">${img(m.img)}<span><b>${esc(m.n)}</b><small>${esc(m.spec||'')} ${esc(m.cls)}</small></span></button></td><td class="c-role">${ROLES[m.role]||''}</td><td>${m.old?'<span class="soft">Outdated</span>':`<span class="il">${m.ilvl}</span>${Date.now()-new Date(m.gearAt)>14*DAY?`<br><small>${Math.floor((Date.now()-new Date(m.gearAt))/DAY)} days old</small>`:""}`}</td><td>${m.old?'':m.low?'<span class="soft">Not checked</span>':m.miss.length?`<span class="warn">${m.miss.length} missing</span>`:'<span>Complete</span>'}</td><td class="c-role">${m.old?'':m.holes?`<span class="warn">${m.holes} empty</span>`:m.gems}</td><td class="c-keys">${keys(m)}</td><td class="c-score">${m.score||'<span class="soft">None</span>'}</td><td class="c-raid">${best(m.raid&&m.raid[cur])||'<span class="soft">None</span>'}${m.kc.length?`<br><small>${m.kc.length} this week</small>`:''}</td><td class="c-rank">${esc(RANKS[m.rank]||'Rank '+m.rank)}</td></tr>`}
 function draw(){
  const f=COLS.find(c=>c[0]===S.sort)[3];
  const L=M.filter(m=>pass(m)).sort((a,b)=>{const x=f(a),y=f(b);return(x<y?-1:x>y?1:0)*S.dir||b.ilvl*(b.old?0:1)-a.ilvl*(a.old?0:1)||a.key.localeCompare(b.key)});
@@ -202,7 +203,7 @@ function open(m){
  $('dlg').style.setProperty('--c',m.c);
  $('dlg').innerHTML=`<div class="dh">${img(m.img)}<div><h2 id="dn">${esc(m.n)}</h2><small>${esc([m.race,m.spec,m.cls].filter(Boolean).join(' '))}</small></div><button id="close">Close</button></div><div class="db"><div class="sum"><div><b>${m.old?'Outdated':m.ilvl}</b><small>Item level</small></div><div><b>${m.score||0}</b><small>M+ score</small></div><div><b>${m.W.week.length}</b><small>Dungeons this week</small></div><div><b class="${m.miss.length?'warn':''}">${m.old?'Unknown':m.low?'Not checked':m.miss.length||'None'}</b><small>Missing enchants</small></div></div>
  <p class="soft">${m.login?'Last played '+ago(m.login)+'. ':''}Gear last updated ${m.gearAt?ago(m.gearAt):'never'}. <a href="${safe(m.url)}" target="_blank" rel="noopener">Open on Raider.IO</a></p>
- <h3>Dungeons this week</h3>${runs('week')}<h3>Dungeons last week</h3>${runs('prev')}${m.kills?'<h3>Bosses killed this week</h3>'+(m.kw.length?m.kw.map(k=>`<div class="run">${esc(k.b)}<span>${esc({LFR:'Raid Finder',NORMAL:'Normal',HEROIC:'Heroic',MYTHIC:'Mythic'}[k.d]||k.d)}</span></div>`).join(''):'<p class="soft">None recorded.</p>'):''}<h3>Bosses killed, all time</h3>${raids?'<div class="raid">'+raids+'</div>':'<p class="soft">None recorded.</p>'}<h3>Gear</h3>${gear||'<p class="soft">None recorded.</p>'}</div>`;
+ <h3>Dungeons this week</h3>${runs('week')}<h3>Dungeons last week</h3>${runs('prev')}${m.kills?'<h3>Bosses killed this week</h3>'+(m.kw.length?m.kw.map(k=>`<div class="run"><div>${esc(k.b)}<br><small>${esc(k.r)}</small></div><span>${esc({LFR:'Raid Finder',NORMAL:'Normal',HEROIC:'Heroic',MYTHIC:'Mythic'}[k.d]||k.d)}</span></div>`).join(''):'<p class="soft">None recorded.</p>'):''}<h3>Bosses killed, all time</h3>${raids?'<div class="raid">'+raids+'</div>':'<p class="soft">None recorded.</p>'}<h3>Gear</h3>${gear||'<p class="soft">None recorded.</p>'}</div>`;
  $('dlg').showModal();$('dlg').scrollTop=0;$('close').onclick=()=>$('dlg').close();
 }
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
