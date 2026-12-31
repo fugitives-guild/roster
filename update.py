@@ -4,6 +4,9 @@ import json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import blizzard
+
 REGION, REALM, GUILD = 'eu', 'kazzak', 'Fugitives'
 HERE = os.path.dirname(os.path.abspath(__file__))
 API = 'https://raider.io/api/v1/'
@@ -75,7 +78,8 @@ def main():
         members = list(pool.map(one, guild['members']))
     if len(failed) > len(members) / 2:
         sys.exit('Raider.IO is not answering; keeping the previous data.')
-    data = {'at': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'raids': guild['raid_progression'],
+    blizz = blizzard.enrich(members)
+    data = {'blizz': blizz, 'at': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'raids': guild['raid_progression'],
             'ranks': guild['raid_rankings'], 'members': members}
     with open(path + '.tmp', 'w', encoding='utf-8') as f:
         f.write('window.ROSTER=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
