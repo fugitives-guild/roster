@@ -3,219 +3,118 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fugitives roster</title>
+<title>Fugitives, World of Warcraft guild on Kazzak</title>
+<meta name="description" content="Mythic raiding guild on Kazzak EU. See our raid progress, roster, next raid and how to join.">
+<meta property="og:title" content="Fugitives, World of Warcraft guild on Kazzak"><meta property="og:description" content="Mythic raiding guild on Kazzak EU. See our raid progress, roster, next raid and how to join."><meta property="og:image" content="https://fugitives-guild.github.io/roster/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121214">
 <link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
 <style>
-:root{--volt:#E6F20D;--ink:#121214;--raise:#1B1B1F;--line:#2E2E34;--text:#F4F4F6;--soft:#B9BAC2;--warn:#FF9B52;color-scheme:dark}
-*{box-sizing:border-box;margin:0}
-[hidden]{display:none!important}
-body{background:var(--ink);color:var(--text);font:400 16px/1.45 Bahnschrift,'Segoe UI',system-ui,sans-serif}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--volt);outline-offset:2px}
-.top{background:linear-gradient(90deg,var(--ink) 20%,rgba(18,18,20,.15)),linear-gradient(0deg,var(--ink),transparent 45%),url(assets/header.jpg) right 35%/cover;padding:28px 32px 30px;display:flex;align-items:center;gap:20px 44px;flex-wrap:wrap}
-.top img{width:290px;height:78px;object-fit:cover;display:block;margin-left:-22px}
-.prog b{display:block;font-size:26px;font-weight:600;line-height:1.15}
-.prog span,.fresh{color:var(--soft)}
-.fresh{margin-left:auto;background:rgba(18,18,20,.86);padding:8px 14px;font-size:14px}
-.wrap{display:grid;grid-template-columns:264px minmax(0,1fr);gap:32px;padding:8px 32px 60px;max-width:1720px;margin:auto}
-aside{align-self:start;position:sticky;top:0;max-height:100vh;overflow:auto;padding:16px 6px 24px 2px;scrollbar-width:thin}
-fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
-legend,.lab{padding:0;margin-bottom:8px;font-weight:600;display:block}
-input[type=search],input[type=number],select{width:100%;height:42px;background:var(--raise);border:1px solid #6A6A74;padding:0 12px;border-radius:0}
-.pair{display:flex;gap:10px;align-items:center}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{background:var(--raise);border:1px solid var(--line);min-height:34px;padding:4px 10px;font-size:14px;display:inline-flex;align-items:center;gap:7px}
-.chip:hover{border-color:#777}
-.chip i{width:9px;height:9px;background:var(--c)}
-.chip[aria-pressed=true]{background:var(--volt);border-color:var(--volt);color:var(--ink);font-weight:600}
-.chip[aria-pressed=true] i{outline:1px solid var(--ink)}
-.check{display:flex;gap:10px;align-items:center;min-height:36px;cursor:pointer}
-.check input{width:20px;height:20px;accent-color:var(--volt);flex:none}
-.check span:last-child{margin-left:auto;color:var(--soft)}
-.bar{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;min-height:66px;padding:12px 0}
-.bar h1{font-size:20px;font-weight:600}
-.tags{display:flex;gap:6px;flex-wrap:wrap}
-.tag,.plain{background:none;border:1px solid #6A6A74;font-size:14px;min-height:32px;padding:2px 10px}
-.plain{border:0;text-decoration:underline;text-underline-offset:3px;padding:0 4px}
-#openFilters{display:none}
-.seg{margin-left:auto;display:flex}
-.seg button{background:var(--raise);border:1px solid var(--line);padding:0 12px;min-height:36px;font-size:14px}
-.seg button[aria-pressed=true]{background:var(--volt);color:var(--ink);font-weight:600;border-color:var(--volt)}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-thead th{position:sticky;top:0;background:var(--ink);z-index:2;text-align:left;padding:0;font-weight:400;box-shadow:inset 0 -1px #6A6A74}
-thead button{background:none;border:0;padding:12px 12px;width:100%;text-align:left;color:var(--soft);font-size:14px;white-space:nowrap}
-thead [aria-sort=ascending] button,thead [aria-sort=descending] button{color:var(--volt)}
-[aria-sort=ascending] button:after{content:' ▲';font-size:10px}
-[aria-sort=descending] button:after{content:' ▼';font-size:10px}
-tbody tr{border-bottom:1px solid var(--line);cursor:pointer}
-tbody tr:hover{background:var(--raise)}
-td{padding:9px 12px;white-space:nowrap}
-.who{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;text-align:left}
-.who img,.noimg{width:40px;height:40px;background:var(--raise);flex:none;border-left:3px solid var(--c)}
-.who b{color:var(--c);font-weight:600;font-size:17px;display:block;line-height:1.2}
-small{font-size:14px;color:var(--soft)}
-.il{font-size:20px;font-weight:600}
-.warn{color:var(--warn)}
-.soft{color:var(--soft)}
-.none{padding:60px 0;max-width:46ch}
-.none h2{font-size:22px;margin-bottom:8px;font-weight:600}
-.none button{margin-top:16px}
-.main{background:var(--volt);color:var(--ink);border:0;font-weight:600;min-height:44px;padding:0 18px}
-dialog{border:0;padding:0;background:var(--ink);color:var(--text);width:min(620px,100vw);height:100dvh;max-height:none;margin:0 0 0 auto;border-left:4px solid var(--c)}
-dialog::backdrop{background:rgba(0,0,0,.68)}
-.dh{display:flex;gap:16px;align-items:center;padding:24px 28px 18px;position:sticky;top:0;background:var(--ink);z-index:1}
-.dh img{width:68px;height:68px}
-.dh h2{color:var(--c);font-size:28px;line-height:1.1;font-weight:600}
-.dh button{margin-left:auto;background:var(--raise);border:1px solid #6A6A74;min-height:44px;padding:0 16px}
-.db{padding:0 28px 40px}
-.sum{display:flex;gap:14px 34px;flex-wrap:wrap;padding-bottom:20px}
-.sum b{display:block;font-size:24px;line-height:1.2;font-weight:600}
-h3{font-size:18px;margin:22px 0 8px;font-weight:600}
-.it{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
-.it img{width:40px;height:40px;background:var(--raise)}
-.it a,.run a,.db p a{color:var(--text);text-underline-offset:3px}
-.it small,.it .warn{display:block;font-size:14px}
-.it .lv{font-weight:600;font-size:18px;text-align:right}
-.run{display:flex;gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}
-.run b{width:40px}.run span{margin-left:auto;color:var(--soft)}
-.raid{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,auto);gap:6px 20px}
-footer{padding:20px 0;color:var(--soft);font-size:14px;max-width:80ch}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:1400px){.c-rank,.c-score{display:none}}
-@media(max-width:1190px){
- .wrap{grid-template-columns:minmax(0,1fr);padding:0 16px 40px;gap:0}.top{padding:20px 16px}.fresh{margin-left:0}
- #openFilters{display:inline-block}
- aside{display:none;position:static;max-height:none}aside.open{display:block}
-}
-@media(max-width:890px){
- .c-role,.c-keys,.c-raid{display:none}.top img{width:220px;height:60px}.seg{margin-left:0}
- td,thead button{padding-left:6px;padding-right:6px}td:first-child{white-space:normal}.dh,.db{padding-left:18px;padding-right:18px}
-}
-@media(max-width:480px){.who{gap:8px}.who img,.noimg{width:32px;height:32px}.who b,.who small{overflow-wrap:anywhere}td{white-space:normal}thead button{white-space:normal}td,thead button{padding-left:4px;padding-right:4px}}
-@media(prefers-reduced-motion:no-preference){dialog[open]{animation:in .22s ease-out}@keyframes in{from{transform:translateX(60px);opacity:0}}}
+#hero{position:relative;height:calc(100svh - 160px);min-height:560px;max-height:1100px;overflow:clip;background:#0b1330}
+/* the artwork: five separate pictures stacked by distance, each one only slides */
+#scene{--w:max(106vw,(100svh - 160px)*1.885,1056px);position:absolute;left:50%;bottom:-1.5%;width:var(--w);aspect-ratio:16/9;margin-left:calc(var(--w)/-2)}
+#scene .l{position:absolute;inset:0;will-change:transform}
+#scene img{position:absolute;max-width:none;width:100%;left:0;top:0}
+#moon{position:absolute;left:25.57%;top:32.41%;width:4.07%;aspect-ratio:1}
+#moon:before{content:'';position:absolute;inset:-190%;border-radius:50%;background:radial-gradient(closest-side,rgba(206,222,255,.62) 18%,rgba(150,182,255,.26) 38%,rgba(120,160,255,.09) 65%,transparent);animation:glow 6s ease-in-out infinite}
+#sun{position:absolute;left:48.6%;top:56.4%;width:0;height:0;mix-blend-mode:screen}
+#sun:before,#sun:after{content:'';position:absolute;border-radius:50%}
+#sun:before{width:calc(var(--w)*.46);height:calc(var(--w)*.27);left:calc(var(--w)*-.23);top:calc(var(--w)*-.135);background:radial-gradient(closest-side,rgba(255,214,120,.95) 2%,rgba(255,168,70,.5) 20%,rgba(255,140,60,.17) 52%,transparent);animation:glow 5s ease-in-out infinite}
+#sun:after{width:calc(var(--w)*.4);height:calc(var(--w)*.4);left:calc(var(--w)*-.2);top:calc(var(--w)*-.2);filter:blur(5px);opacity:.75;background:repeating-conic-gradient(rgba(255,200,110,.3) 0 3deg,transparent 8deg 17deg,rgba(255,200,110,.18) 21deg,transparent 26deg 36deg);-webkit-mask:radial-gradient(closest-side,#000 5%,rgba(0,0,0,.45) 40%,transparent 92%);mask:radial-gradient(closest-side,#000 5%,rgba(0,0,0,.45) 40%,transparent 92%);animation:turn 120s linear infinite}
+.lamp{position:absolute;width:13%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(230,242,13,.42),rgba(230,242,13,.13) 45%,transparent);animation:lamp 3.4s ease-in-out infinite}
+#scene.rest *,#scene.rest *:before,#scene.rest *:after{animation-play-state:paused}
+@keyframes glow{0%,100%{opacity:.62;transform:scale(.95)}50%{opacity:1;transform:scale(1.07)}}
+@keyframes turn{to{transform:rotate(1turn)}}
+@keyframes lamp{0%,100%{opacity:.55}22%{opacity:.95}38%{opacity:.7}61%{opacity:1}80%{opacity:.75}}
+#hero:after{content:"";position:absolute;inset:auto 0 -1px;height:34%;background:linear-gradient(transparent,var(--ink) 94%)}
+.title{position:absolute;z-index:2;left:0;right:0;top:0;display:grid;justify-items:center;gap:12px;text-align:center;padding:0 18px;text-shadow:0 2px 18px #0b1330}
+.title h1{width:min(860px,100%,82vh);aspect-ratio:1920/620;margin:-1% 0 -4%}.title h1 *{width:100%}
+.title p{font-size:clamp(19px,1.7vw,24px);font-weight:500}
+.now{position:relative;z-index:3;margin-top:-84px;padding-bottom:48px}
+.now .in{display:grid;grid-template-columns:auto 1fr;gap:28px 72px;align-items:end}
+.now h2{font-size:30px;margin-bottom:16px}
+#boss{min-height:52px;margin-top:14px}#boss b{font-weight:600}
+.clock{font-size:clamp(48px,6vw,84px);display:flex;gap:.24em;color:var(--volt);font-variant-numeric:tabular-nums;white-space:nowrap}.clock i{font-style:normal}.clock small{font-size:.42em;color:var(--text);margin-left:.08em}
+#next{justify-self:end}#next span{display:block;margin-top:8px}
+.week{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:72px}
+.week h2{margin-bottom:26px}
+.top5{list-style:none;padding:0}
+.top5 a{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:18px;align-items:center;padding:13px 0;text-decoration:none;position:relative;border-bottom:1px solid var(--line);transition:padding .3s var(--ease)}
+.top5 a:before{content:'';position:absolute;left:0;bottom:-1px;height:3px;width:var(--w);background:var(--c);transition:height .3s var(--ease),opacity .3s}
+.top5 a:hover{padding-left:14px}.top5 a:hover:before{height:100%;opacity:.16}
+.top5 img,.top5 .noimg{width:52px;height:52px}.top5 b{font-size:21px;font-weight:600;color:var(--c);display:block;line-height:1.2}
+.top5 .n{font:700 34px/1 'Barlow Condensed',sans-serif;text-align:right}.top5 .n small{display:block;font:400 15px/1.3 Barlow,sans-serif}
+.aff a{display:grid;grid-template-columns:52px 1fr;gap:16px;text-decoration:none;padding:12px 0}.aff img{width:52px;height:52px;clip-path:var(--hex);transition:transform .4s var(--ease)}.aff a:hover img{transform:scale(1.16) rotate(8deg)}.aff a:hover b{color:var(--volt)}.aff b{font-weight:600;font-size:19px}.aff small{display:block}
+#live{background:var(--night)}
+.streams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.streams h3{margin:14px 0 2px}.streams .to{font-size:16px}
+.off img{filter:grayscale(1) brightness(.55)}.stream.off{display:block;position:relative;color:var(--text)}.off span i{width:10px;height:10px;border-radius:50%;background:#8b8c96}
+.stream{border:0;padding:0;background:#000;aspect-ratio:16/9;width:100%;overflow:hidden;clip-path:var(--cut);text-align:left}
+.stream img,.stream iframe{width:100%;height:100%;object-fit:cover;border:0;transition:transform .7s var(--ease)}.stream:hover img{transform:scale(1.05)}
+.stream span{position:absolute;left:0;bottom:0;background:var(--ink);padding:14px 22px;font-weight:600;font-size:19px;z-index:1;display:flex;gap:12px;align-items:center}
+#live{padding:72px 0}#live h2{margin-bottom:28px}.play{width:0;height:0;border:9px solid transparent;border-left:15px solid var(--volt);border-right:0}
+.latest{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.card{display:flex;flex-direction:column;justify-content:flex-end;min-height:340px;text-decoration:none;overflow:hidden;clip-path:var(--cut);background:var(--night);padding:28px;grid-column:span 6;transition:transform .4s var(--ease)}
+.card.wide{grid-column:span 12;min-height:460px}
+.card:hover{transform:perspective(1000px) rotateX(var(--rx,0)) rotateY(var(--ry,0))}
+.card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card:before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 15%,rgba(18,18,20,.92) 82%);z-index:1}
+.card>div{position:relative;z-index:2}.card h3{font:700 clamp(28px,2.8vw,40px)/1.05 'Barlow Condensed',sans-serif;margin-bottom:6px;text-wrap:balance}.card.wide h3{font-size:clamp(34px,5vw,68px);max-width:22ch}
+.join{background:linear-gradient(100deg,var(--night),var(--dusk));overflow:clip}.join .in{display:grid;grid-template-columns:1fr minmax(0,380px);align-items:end;gap:40px}.join .txt{padding:96px 0}.join .lead{margin:18px 0 30px}.join img{height:480px;width:auto;object-fit:contain;transform-origin:50% 100%;transition:transform .5s var(--ease)}.join:hover img{transform:rotate(-2.5deg) scale(1.04)}
+@media(max-width:900px){.now{margin-top:-60px}.now .in,.week,.join .in{grid-template-columns:minmax(0,1fr)}#next{justify-self:start}.week{gap:56px}.card,.card.wide{grid-column:span 12;min-height:300px}.join .txt{padding:64px 0 0}.join img{height:320px;margin:auto}.title{top:5%}}
+@media(max-width:700px){.streams{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -18px;padding:0 18px;scroll-padding:18px;scrollbar-width:none}.one{flex:0 0 86%;scroll-snap-align:start}}
 </style>
 </head>
 <body>
-<header class="top"><img src="assets/logo.svg" alt="Fugitives"><div class="prog" id="prog"></div><p class="fresh" id="fresh"></p></header>
-<div class="wrap">
-<aside id="filters" aria-label="Filters">
- <fieldset><label class="lab" for="q">Character name</label><input type="search" id="q" autocomplete="off"></fieldset>
- <fieldset><legend>Show</legend><div id="checks"></div></fieldset>
- <fieldset><legend>Role</legend><div class="chips" id="role"></div></fieldset>
- <fieldset><legend>Class</legend><div class="chips" id="cls"></div></fieldset>
- <fieldset><label class="lab" for="spec">Spec</label><select id="spec"></select></fieldset>
- <fieldset><legend>Item level</legend><div class="pair"><input type="number" id="min" aria-label="Lowest item level" placeholder="From"><input type="number" id="max" aria-label="Highest item level" placeholder="To"></div></fieldset>
- <fieldset><label class="lab" for="rank">Guild rank</label><select id="rank"></select></fieldset>
-</aside>
+<header id="nav"></header>
 <main>
- <div class="bar"><h1 id="count" aria-live="polite"></h1><button class="tag" id="openFilters" aria-expanded="false" aria-controls="filters">Filters</button><div class="tags" id="tags"></div>
- <div class="seg" role="group" aria-label="Dungeon week"><button data-w="week">This week</button><button data-w="prev">Last week</button></div></div>
- <table id="table"><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table>
- <div class="none" id="none" hidden></div>
- <footer id="foot"></footer>
+<section id="hero"><div id="scene" aria-hidden="true">
+  <div class="l" data-m="2" data-s=".20"><img src="assets/hero-sky.webp" alt=""></div>
+  <div class="l" data-m="3.5" data-s=".19"><i id="moon"><img src="assets/hero-moon.webp" alt=""></i><i id="sun"></i></div>
+  <div class="l" data-m="8" data-s=".15"><img src="assets/hero-mountains.webp" alt="" style="top:36.195%"></div>
+  <div class="l" data-m="17" data-s=".06"><img src="assets/hero-bridge.webp" alt=""><i class="lamp" style="left:15.06%;top:42.6%"></i><i class="lamp" style="left:85.3%;top:42.6%;animation-delay:-1.7s"></i></div>
+  <div class="l" data-m="26" data-s="0"><img src="assets/hero-heroes.webp" alt="" style="left:20.36%;top:57.24%;width:64.394%"><i class="lamp" style="left:67.8%;top:71%;width:9%;animation-duration:2.3s"></i></div>
+ </div>
+ <div class="title"><h1 id="logo"><img src="assets/logo.svg" alt="Fugitives"></h1><p>Mythic raiding guild on Kazzak, EU</p><div class="acts" id="acts"><a class="btn" href="join.html">Join us</a></div></div>
+</section>
+<section class="now"><div class="in"><div id="progress"></div><div id="next"></div></div></section>
+<section class="sec" id="live"><div class="in"><h2 id="airh">Our streamers</h2><div class="streams" id="streams" tabindex="0" role="group" aria-label="Streams"></div></div></section>
+<section class="sec"><div class="in week"><div class="rise"><h2 id="t5h"></h2><ol class="top5" id="top5"></ol></div><div class="rise"><h2>Dungeon affixes</h2><div class="aff" id="aff"></div></div></div></section>
+<section class="sec" style="padding-top:0"><div class="in"><h2 style="margin-bottom:28px">Latest</h2><div class="latest" id="latest"></div></div></section>
+<section class="join"><div class="in"><div class="txt rise"><h2>Boblin is hiring</h2><p class="lead">We raid two evenings a week, take mythic seriously and keep the drama out of it.</p><a class="btn" href="join.html">How to join</a></div><img src="assets/boblin.webp" alt="Boblin the goblin" loading="lazy"></div></section>
 </main>
-</div>
-<dialog id="dlg" aria-labelledby="dn"></dialog>
-<script>document.write('<script src="data.js?'+Math.floor(Date.now()/3e5)+'"><\/script>')</script>
+<footer id="foot-site"></footer>
+<script>for(const f of['data','guild'])document.write('<script src="'+f+'.js?'+Math.floor(Date.now()/3e5)+'"><\/script>')</script>
+<script src="config.js"></script>
+<script src="site.js"></script>
 <script>
-// Rename your guild ranks here. 0 is the guild master.
-const RANKS={0:'Guild master',1:'Officer',2:'Officer alt',3:'Raider',4:'Trial',5:'Alt',6:'Social'};
-const ACTIVE_DAYS=30;
-const COLORS={'Death Knight':'#E8475F','Demon Hunter':'#C466E8','Druid':'#FF7C0A','Evoker':'#4FB59B','Hunter':'#AAD372','Mage':'#3FC7EB','Monk':'#00FF98','Paladin':'#F48CBA','Priest':'#FFFFFF','Rogue':'#FFF468','Shaman':'#4A95F0','Warlock':'#9A9BF0','Warrior':'#C69B6D'};
-const ROLES={TANK:'Tank',HEALING:'Healer',DPS:'DPS'};
-const SLOTS={head:'Head',neck:'Neck',shoulder:'Shoulders',back:'Back',chest:'Chest',wrist:'Wrists',hands:'Hands',waist:'Waist',legs:'Legs',feet:'Feet',finger1:'Ring 1',finger2:'Ring 2',trinket1:'Trinket 1',trinket2:'Trinket 2',mainhand:'Main hand',offhand:'Off hand'};
-const ENCHANT=['head','shoulder','chest','legs','feet','finger1','finger2','mainhand','offhand'];
-const $=s=>document.getElementById(s),D=window.ROSTER,DAY=864e5;
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const safe=u=>/^https:\/\//.test(u||'')?esc(u):'';
-const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'o').replace(/ð/g,'d');
-const ago=t=>{const h=(Date.now()-new Date(t))/36e5;return h<1?'less than an hour ago':h<24?Math.floor(h)+(h<2?' hour ago':' hours ago'):h<48?'yesterday':Math.floor(h/24)+' days ago'};
-function reset(){const d=new Date();d.setUTCHours(4,0,0,0);while(d.getUTCDay()!==3||d>Date.now())d.setUTCDate(d.getUTCDate()-1);return +d}
-if(!D){document.querySelector('.wrap').innerHTML='<div class="none"><h2>The roster did not load</h2><p>The file data.js is missing. Keep it in the same folder as this page, then reload.</p></div>'}
-else start();
-function start(){
-const R=reset(),M=D.members;
-const newest=Math.max(...M.filter(m=>m.gearAt&&Date.now()-new Date(m.gearAt)<60*DAY).map(m=>m.ilvl||0),1);
-const squish=M.filter(m=>m.ilvl>newest*1.15&&m.gearAt).map(m=>m.gearAt).sort().pop()||'';
-const order=Object.keys((M.find(m=>m.raid&&Object.keys(m.raid).length)||{raid:{}}).raid);
-const cur=order.find(k=>{const r=D.raids[k];return r&&r.total_bosses>1&&r.normal_bosses_killed+r.heroic_bosses_killed+r.mythic_bosses_killed>0})||order[0];
-const rname=k=>k==='tier-mn-1'?'Midnight season 1 raids':k.split('-').map((w,i)=>i&&['of','the'].includes(w)?w:w[0].toUpperCase()+w.slice(1)).join(' ');
-const slug=s=>s.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'-');
-const best=r=>!r?'':r[3]?r[3]+'/'+r[0]+' Mythic':r[2]?r[2]+'/'+r[0]+' Heroic':r[1]?r[1]+'/'+r[0]+' Normal':'';
-const wkey=m=>{const r=m.raid&&m.raid[cur];return r?r[3]*1e4+r[2]*100+r[1]:0};
-M.forEach((m,i)=>{
- m.i=i;m.ilvl=Math.round(m.ilvl||0);m.c=COLORS[m.cls]||'#fff';m.key=plain(m.n);
- const seen={},rid=r=>r.l+'@'+Math.round(new Date(r.t)/6e5),all=[...(m.week||[]),...(m.recent||[]),...(m.prev||[]),...(m.blizzRuns||[])].filter(r=>{const k=r.url||rid(r);if(seen[k]||(!r.url&&(seen[rid({l:r.l,t:+new Date(r.t)-6e5})]||seen[rid({l:r.l,t:+new Date(r.t)+6e5})])))return false;return seen[k]=seen[rid(r)]=1}).sort((a,b)=>b.l-a.l);
- m.W={week:all.filter(r=>+new Date(r.t)>=R),prev:all.filter(r=>+new Date(r.t)<R&&+new Date(r.t)>=R-7*DAY)};
- // gear saved before the game's item levels were lowered
- m.old=!m.ilvl||m.ilvl>newest*1.15||(m.gearAt||'')<=squish;
- m.kw=(m.kills||[]).filter(k=>+new Date(k.t)>=R);m.kc=m.kw.filter(k=>slug(k.r)===cur);
- const last=m.login?+new Date(m.login):Math.max(+new Date(m.gearAt||0),+new Date(m.seen||0),...(m.recent||[]).map(r=>+new Date(r.t)));
- m.active=!m.old&&Date.now()-last<ACTIVE_DAYS*DAY;
- m.low=!m.old&&m.ilvl<newest*.9; // still gearing up: enchants not expected yet
- m.miss=m.old||m.low?[]:ENCHANT.filter(s=>{const g=m.gear[s];return g&&g.q!==6&&!(s==='offhand'&&(g.x||/shield|offhand/.test(g.i)))&&!g.e.length});
- m.holes=m.old||m.low?0:Object.values(m.gear).reduce((n,g)=>n+(g.o||0),0);
- m.gems=m.old?0:Object.values(m.gear).reduce((n,g)=>n+g.g.length,0);
-});
-const S={q:'',role:[],cls:[],spec:'',min:'',max:'',rank:'',active:true,miss:false,holes:false,nokeys:false,w:'week',sort:'ilvl',dir:-1};
-const DEF=JSON.stringify(S);
-try{const p=new URLSearchParams(location.hash.slice(1));for(const[k,v]of p)if(k in S)S[k]=Array.isArray(S[k])?v.split(',').filter(Boolean):typeof S[k]==='boolean'?v==='1':k==='dir'?(v==='1'?1:-1):v}catch(e){}
-if(!['week','prev'].includes(S.w))S.w='week';
-const COLS=[['name','Character','',m=>m.key,1],['role','Role','c-role',m=>m.role||'',1],['ilvl','Item level','',m=>m.old?0:m.ilvl,-1],['miss','Enchants','',m=>m.old||m.low?-1:m.miss.length,-1],['gems','Gems','c-role',m=>m.old?-1:m.holes*100+m.gems,-1],['keys','Dungeons','c-keys',m=>m.W[S.w].length*100+(m.W[S.w][0]?.l||0),-1],['score','M+ score','c-score',m=>m.score||0,-1],['raid',rname(cur),'c-raid',wkey,-1],['rank','Guild rank','c-rank',m=>m.rank,1]];
-if(!COLS.some(c=>c[0]===S.sort))S.sort='ilvl';
-const pr=D.raids[cur];
-$('prog').innerHTML='<b>'+best([pr.total_bosses,pr.normal_bosses_killed,pr.heroic_bosses_killed,pr.mythic_bosses_killed])+'</b><span>'+rname(cur)+'</span>';
-$('fresh').textContent='Roster updated '+ago(D.at);
-$('foot').innerHTML='Data from '+(D.blizz?'Blizzard and ':'')+'<a style="color:inherit" href="https://raider.io/guilds/eu/kazzak/Fugitives" target="_blank" rel="noopener">Raider.IO</a>. Active means '+(D.blizz?'played':'Raider.IO updated the character')+' in the last '+ACTIVE_DAYS+' days. “Days old” means Raider.IO has not refreshed that gear for a while. Enchants are checked from item level '+Math.ceil(newest*.9)+'. Gems shows how many are fitted'+(D.blizz?'':'; empty sockets are not checked yet')+'. Raid progress is all time, not this week. The week resets on Wednesday.';
-$('head').innerHTML=COLS.map(c=>`<th scope="col" class="${c[2]}" data-k="${c[0]}"><button>${c[1]}</button></th>`).join('');
-$('role').innerHTML=Object.entries(ROLES).map(([k,v])=>`<button class="chip" data-v="${k}">${v}</button>`).join('');
-$('cls').innerHTML=Object.keys(COLORS).map(k=>`<button class="chip" data-v="${k}" style="--c:${COLORS[k]}"><i></i>${k}</button>`).join('');
-$('rank').innerHTML='<option value="">All ranks</option>'+[...new Set(M.map(m=>m.rank))].sort((a,b)=>a-b).map(r=>`<option value="${r}">${esc(RANKS[r]||'Rank '+r)}</option>`).join('');
-const CHECK=[['active','Active characters only'],['miss','Missing enchants'],...(D.blizz?[['holes','Empty gem sockets']]:[]),['nokeys','No dungeons']];
-$('checks').innerHTML=CHECK.map(([k,l])=>`<label class="check"><input type="checkbox" id="k-${k}"><span>${l}</span><span id="n-${k}"></span></label>`).join('');
-const pass=(m,skip)=>(!S.q||m.key.includes(plain(S.q.trim())))&&(!S.role.length||S.role.includes(m.role))&&(!S.cls.length||S.cls.includes(m.cls))&&(!S.spec||m.spec===S.spec)&&(S.min===''||(!m.old&&m.ilvl>=+S.min))&&(S.max===''||(!m.old&&m.ilvl<=+S.max))&&(S.rank===''||m.rank==S.rank)&&(skip==='active'||!S.active||m.active)&&(skip==='miss'||!S.miss||m.miss.length)&&(skip==='holes'||!S.holes||m.holes)&&(skip==='nokeys'||!S.nokeys||!m.W[S.w].length);
-const img=(u,a)=>safe(u)?`<img src="${safe(u)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:'<span class="noimg"></span>';
-const keys=m=>{const k=m.W[S.w];return k.length?`${k.length>=10?'10 or more':k.length} <small>best +${k[0].l}</small>`:'<span class="soft">None</span>'};
-function row(m){return `<tr data-i="${m.i}"><td><button class="who" style="--c:${m.c}">${img(m.img)}<span><b>${esc(m.n)}</b><small>${esc(m.spec||'')} ${esc(m.cls)}</small></span></button></td><td class="c-role">${ROLES[m.role]||''}</td><td>${m.old?'<span class="soft">Outdated</span>':`<span class="il">${m.ilvl}</span>${Date.now()-new Date(m.gearAt)>14*DAY?`<br><small>${Math.floor((Date.now()-new Date(m.gearAt))/DAY)} days old</small>`:""}`}</td><td>${m.old?'':m.low?'<span class="soft">Not checked</span>':m.miss.length?`<span class="warn">${m.miss.length} missing</span>`:'<span>Complete</span>'}</td><td class="c-role">${m.old?'':m.holes?`<span class="warn">${m.holes} empty</span>`:m.gems}</td><td class="c-keys">${keys(m)}</td><td class="c-score">${m.score||'<span class="soft">None</span>'}</td><td class="c-raid">${best(m.raid&&m.raid[cur])||'<span class="soft">None</span>'}${m.kc.length?`<br><small>${m.kc.length} this week</small>`:''}</td><td class="c-rank">${esc(RANKS[m.rank]||'Rank '+m.rank)}</td></tr>`}
-function draw(){
- const f=COLS.find(c=>c[0]===S.sort)[3];
- const L=M.filter(m=>pass(m)).sort((a,b)=>{const x=f(a),y=f(b);return(x<y?-1:x>y?1:0)*S.dir||b.ilvl*(b.old?0:1)-a.ilvl*(a.old?0:1)||a.key.localeCompare(b.key)});
- $('rows').innerHTML=L.map(row).join('');$('table').hidden=!L.length;$('none').hidden=!!L.length;
- if(!L.length){$('none').innerHTML=`<h2>No characters match</h2><p>${S.active&&M.some(m=>pass(m,'active'))?'Some inactive characters do match. Turn off “Active characters only” to see them.':'Try fewer filters.'}</p><button class="main" data-reset>Reset filters</button>`}
- $('count').textContent=`${L.length} of ${M.length} characters`;
- CHECK.forEach(([k])=>{$('k-'+k).checked=S[k];const t={active:m=>m.active,miss:m=>m.miss.length,holes:m=>m.holes,nokeys:m=>!m.W[S.w].length}[k];$('n-'+k).textContent=M.filter(m=>pass(m,k)&&t(m)).length});
- for(const k of['role','cls'])$(k).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S[k].includes(b.dataset.v)));
- document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===S.w));
- document.querySelectorAll('#head th').forEach(t=>t.setAttribute('aria-sort',t.dataset.k===S.sort?(S.dir>0?'ascending':'descending'):'none'));
- const specs=[...new Set(M.filter(m=>m.spec&&(!S.cls.length||S.cls.includes(m.cls))).map(m=>m.spec))].sort();
- $('spec').innerHTML='<option value="">All specs</option>'+specs.map(s=>`<option>${esc(s)}</option>`).join('');
- for(const k of['q','spec','min','max','rank'])if($(k).value!==S[k])$(k).value=S[k];
- const T=[];if(S.q)T.push(['q','Name: '+S.q]);S.role.forEach(v=>T.push(['role',ROLES[v],v]));S.cls.forEach(v=>T.push(['cls',v,v]));if(S.spec)T.push(['spec',S.spec]);if(S.min!=='')T.push(['min','From '+S.min]);if(S.max!=='')T.push(['max','To '+S.max]);if(S.rank!=='')T.push(['rank',RANKS[S.rank]||'Rank '+S.rank]);if(S.miss)T.push(['miss','Missing enchants']);if(S.holes)T.push(['holes','Empty gem sockets']);if(S.nokeys)T.push(['nokeys','No dungeons']);
- $('tags').innerHTML=T.map(t=>`<button class="tag" data-t="${t[0]}" data-v="${esc(t[2]||'')}" aria-label="Remove filter ${esc(t[1])}">${esc(t[1])} ✕</button>`).join('')+(T.length?'<button class="plain" data-reset>Reset filters</button>':'');
- const d=JSON.parse(DEF),p=new URLSearchParams();for(const k in S)if(String(S[k])!==String(d[k]))p.set(k,typeof S[k]==='boolean'?+S[k]:S[k]);
- try{history.replaceState(null,'','#'+p)}catch(e){}
+if(/^#(q|role|cls|spec|min|max|rank|active|miss|holes|nokeys|w|sort|dir)=/.test(location.hash))location.replace('roster.html'+location.hash);
+$('acts').insertAdjacentHTML('beforeend',talk()||'<a class="btn ghost" href="roster.html">See the roster</a>');
+// Safari cannot show see-through WebM video, so it keeps the still logo.
+if(!calm&&!/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent)){const v=document.createElement('video');Object.assign(v,{src:'assets/logo-loop.webm',muted:true,loop:true,autoplay:true,playsInline:true});v.setAttribute('aria-hidden','true');v.addEventListener('playing',()=>{const i=$('logo').firstElementChild;if(i!==v){i.className='sr';$('logo').append(v)}},{once:true});v.play().catch(()=>{})}
+document.write('<script src="hero.js"><\/script>');
+countdown($('next'));
+if(!D||!G)document.querySelector('.now .in').insertAdjacentHTML('afterbegin','<p>The guild data did not load. Reload the page to try again.</p>');
+else{
+ const{M,cur}=guildData(),raid=G.raids.find(r=>r.slug===cur),pr=D.raids[cur],K=(b,d)=>G.kills.find(k=>k.r===cur&&k.b===b&&k.d===d),rank=rankOf(cur);
+ const E=raid?raid.encounters:[];
+ $('progress').innerHTML=`<h2>${esc(rname(cur))}: ${best([pr.total_bosses,pr.normal_bosses_killed,pr.heroic_bosses_killed,pr.mythic_bosses_killed])||'0/'+pr.total_bosses}</h2><div class="hexes">${E.map((b,i)=>`<button class="hex ${K(b.slug,'mythic')?'mythic':K(b.slug,'heroic')?'heroic':''}" data-b="${i}" aria-label="${esc(b.name)}">${i+1}</button>`).join('')}</div><p id="boss" aria-live="polite"></p>`;
+ const say=i=>{document.querySelectorAll('.hex').forEach((h,j)=>h.classList.toggle('sel',i===j));const b=E[i];if(!b){const left=E.filter(b=>!K(b.slug,'mythic'));if(!pr.normal_bosses_killed&&!pr.heroic_bosses_killed&&!pr.mythic_bosses_killed){$('boss').textContent=`Opened on ${day(raid.start)}. No kills yet.`;return}$('boss').innerHTML=(rank?`<b>${nth(rank)} on Kazzak.</b> `:'')+(left.length>3?`${left.length} bosses left on Mythic.`:left.length?`Still to kill on Mythic: ${left.map(b=>esc(b.name)).join(', ').replace(/, ([^,]*)$/,' and $1')}.`:'Every boss is dead on Mythic.');return}const d=['mythic','heroic','normal'].find(d=>K(b.slug,d));$('boss').innerHTML=`<b>${esc(b.name)}</b><br>${d?`${DIFFS[d]} kill on ${day(K(b.slug,d).t)}`:'Not killed yet'}`};
+ say(-1);const hx=document.querySelector('.hexes');for(const ev of['pointerover','focusin','click'])hx.addEventListener(ev,e=>{const b=e.target.closest('.hex');if(b)say(+b.dataset.b)});hx.addEventListener('pointerleave',e=>e.pointerType==='mouse'&&say(-1));
+ const list=w=>M.filter(m=>m.W[w].length).sort((a,b)=>b.W[w].length-a.W[w].length||b.W[w][0].l-a.W[w][0].l).slice(0,5);
+ let w='week',L=list(w);if(!L.length){w='prev';L=list(w)}
+ $('t5h').textContent=w==='week'?'Most dungeons this week':'Most dungeons last week';
+ $('top5').innerHTML=L.length?L.map(m=>`<li><a href="roster.html#q=${encodeURIComponent(m.n)}" style="--c:${m.c};--w:${m.W[w].length/L[0].W[w].length*100}%">${pic(m.img)}<span><b>${esc(m.n)}</b><small>${esc(m.spec||'')} ${esc(m.cls)}</small></span><span class="n">${m.W[w].length>=10?'10+':m.W[w].length}<small>best +${m.W[w][0].l}</small></span></a></li>`).join(''):'<li>Nobody has run a dungeon yet. The first five to do it appear here.</li>';
+ $('aff').innerHTML=G.affixes.map(a=>`<a href="${safe(a.url)}" target="_blank" rel="noopener">${pic(a.i)}<span><b>${esc(a.n)}</b><small>${esc(a.d.split(/(?<=\.)\s/)[0])}</small></span></a>`).join('');
+ const p=G.patch,fix=G.news.find(n=>n.k==='fix'),k=[...G.kills].sort((a,b)=>b.t.localeCompare(a.t)).find(k=>k.d==='mythic'),kb=k&&G.raids.find(r=>r.slug===k.r)?.encounters.find(b=>b.slug===k.b);
+ const card=(u,i,h,s,c='')=>`<a class="card lit rise ${c}" href="${esc(u)}">${i?pic(i,c?'par':''):''}<div><h3>${esc(h)}</h3><p>${esc(s)}</p></div></a>`;
+ $('latest').innerHTML=(kb?card('raids.html#'+k.r+'/'+k.b,'assets/hall.webp','We killed '+kb.name,`First mythic kill, ${day(k.t)}`,'wide').replace('<span class="noimg par"></span>','<img class="par" src="assets/hall.webp" alt="" loading="lazy">'):'')+(fix?card('news.html',fix.img,fix.t,'Blizzard’s latest retail fixes'):'')+(p?card('news.html',p.img,patchName(p.t),'Patch notes for the newest content update'):'');
 }
-function open(m){
- const g=m.gear||{},lv=s=>g[s]?.l,runs=k=>m.W[k].length?m.W[k].map(r=>`<div class="run"><b>+${r.l}</b>${r.url?`<a href="${safe(r.url)}" target="_blank" rel="noopener">${esc(r.d)}</a>`:esc(r.d)}<span>${r.u?'In time':'Over time'}</span></div>`).join(''):'<p class="soft">None recorded.</p>';
- const gear=Object.keys(SLOTS).filter(s=>g[s]).map(s=>{const x=g[s],low=!m.old&&x.l<=m.ilvl-10;return `<div class="it"><img src="https://wow.zamimg.com/images/wow/icons/large/${esc(x.i)}.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><div><a href="https://www.wowhead.com/item=${+x.id}" target="_blank" rel="noopener">${esc(x.n)}</a><small>${SLOTS[s]}</small>${x.e.map(e=>`<small>${esc(e)}</small>`).join('')}${x.g.map(e=>`<small>Gem: ${esc(e)}</small>`).join('')}${x.o?`<span class="warn">${x.o} empty gem socket${x.o>1?'s':''}</span>`:''}${m.miss.includes(s)?'<span class="warn">Missing enchant</span>':''}</div><div class="lv">${x.l}${low?'<small>Upgrade first</small>':''}</div></div>`}).join('');
- const raids=order.filter(k=>m.raid?.[k]&&best(m.raid[k])).map(k=>{const r=m.raid[k];return `<span>${rname(k)}</span><span class="soft">${r[1]} N</span><span class="soft">${r[2]} H</span><b>${r[3]} M</b>`}).join('');
- $('dlg').style.setProperty('--c',m.c);
- $('dlg').innerHTML=`<div class="dh">${img(m.img)}<div><h2 id="dn">${esc(m.n)}</h2><small>${esc([m.race,m.spec,m.cls].filter(Boolean).join(' '))}</small></div><button id="close">Close</button></div><div class="db"><div class="sum"><div><b>${m.old?'Outdated':m.ilvl}</b><small>Item level</small></div><div><b>${m.score||0}</b><small>M+ score</small></div><div><b>${m.W.week.length}</b><small>Dungeons this week</small></div><div><b class="${m.miss.length?'warn':''}">${m.old?'Unknown':m.low?'Not checked':m.miss.length||'None'}</b><small>Missing enchants</small></div></div>
- <p class="soft">${m.login?'Last played '+ago(m.login)+'. ':''}Gear last updated ${m.gearAt?ago(m.gearAt):'never'}. <a href="${safe(m.url)}" target="_blank" rel="noopener">Open on Raider.IO</a></p>
- <h3>Dungeons this week</h3>${runs('week')}<h3>Dungeons last week</h3>${runs('prev')}${m.kills?'<h3>Bosses killed this week</h3>'+(m.kw.length?m.kw.map(k=>`<div class="run"><div>${esc(k.b)}<br><small>${esc(k.r)}</small></div><span>${esc({LFR:'Raid Finder',NORMAL:'Normal',HEROIC:'Heroic',MYTHIC:'Mythic'}[k.d]||k.d)}</span></div>`).join(''):'<p class="soft">None recorded.</p>'):''}<h3>Bosses killed, all time</h3>${raids?'<div class="raid">'+raids+'</div>':'<p class="soft">None recorded.</p>'}<h3>Gear</h3>${gear||'<p class="soft">None recorded.</p>'}</div>`;
- $('dlg').showModal();$('dlg').scrollTop=0;$('close').onclick=()=>$('dlg').close();
-}
-$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
-$('rows').addEventListener('click',e=>{const t=e.target.closest('tr');if(t){t.querySelector('button').focus();open(M[+t.dataset.i])}});
-$('head').addEventListener('click',e=>{const t=e.target.closest('th');if(!t)return;const k=t.dataset.k;if(S.sort===k)S.dir*=-1;else{S.sort=k;S.dir=COLS.find(c=>c[0]===k)[4]}draw()});
-for(const k of['q','min','max','spec','rank'])$(k).addEventListener('input',()=>{S[k]=$(k).value;draw()});
-for(const k of['role','cls'])$(k).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;S[k]=S[k].includes(v)?S[k].filter(x=>x!==v):[...S[k],v];if(k==='cls')S.spec='';draw()});
-CHECK.forEach(([k])=>$('k-'+k).addEventListener('change',e=>{S[k]=e.target.checked;draw()}));
-document.addEventListener('click',e=>{const b=e.target.closest('[data-reset],[data-t],[data-w]');if(!b)return;if('reset'in b.dataset){const{w,sort,dir}=S;Object.assign(S,JSON.parse(DEF),{w,sort,dir});draw();$('q').focus();return}if(b.dataset.w)S.w=b.dataset.w;else{const k=b.dataset.t;S[k]=Array.isArray(S[k])?S[k].filter(x=>x!==b.dataset.v):typeof S[k]==='boolean'?false:''}draw()});
-$('openFilters').onclick=()=>{const o=$('filters').classList.toggle('open');$('openFilters').setAttribute('aria-expanded',o)};
-draw();
-}
+live.then(L=>{const on=L.filter(s=>s.on);L.sort((a,b)=>!!b.on-!!a.on);
+ $('airh').textContent=on.length?on.map(s=>s.name).join(' and ')+(on.length>1?' are live':' is live'):'Our streamers';
+ $('streams').innerHTML=L.map(s=>{const u='https://www.twitch.tv/'+esc(s.user);return `<div class="one">${s.on?`<button class="stream lit" data-u="${esc(s.user)}" aria-label="Watch ${esc(s.name)} live"><img src="${esc(s.img)}?${Math.floor(Date.now()/3e5)}" alt=""><span><i class="play"></i>Watch live</span></button>`:`<a class="stream lit off" href="${u}" target="_blank" rel="noopener" aria-label="${esc(s.name)} on Twitch"><img src="assets/hall.webp" alt=""><span>${s.on===false?'<i></i>Offline':'Open on Twitch'}</span></a>`}<h3>${esc(s.name)}</h3><a class="to" href="${u}" target="_blank" rel="noopener">${s.on?'Open on Twitch':'Follow on Twitch'}</a></div>`}).join('');
+ $('streams').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=document.createElement('div');d.className='stream';d.innerHTML=`<iframe src="https://player.twitch.tv/?channel=${encodeURIComponent(b.dataset.u)}&parent=${location.hostname}&autoplay=true" allow="autoplay; fullscreen" allowfullscreen title="Twitch stream"></iframe>`;b.replaceWith(d)};
+ if(location.hash==='#live')$('live').scrollIntoView()});
 </script>
 </body>
 </html>

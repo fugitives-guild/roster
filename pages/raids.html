@@ -1,0 +1,53 @@
+<!-- Raids, Fugitives | Every boss Fugitives has killed, when it died and who was there. -->
+<style>
+.tabs{margin-bottom:28px}
+.boss{border-bottom:1px solid var(--line)}
+.boss>button{width:100%;background:none;border:0;text-align:left;display:grid;grid-template-columns:62px minmax(0,1fr) repeat(3,120px) 24px;gap:22px;align-items:center;padding:16px 12px;transition:background .25s,padding .35s var(--ease)}
+.boss>button:hover{background:var(--raise);padding-left:26px}.boss>button:hover .hex{transform:rotate(-8deg) scale(1.08)}
+.boss h3{font:700 clamp(25px,2.7vw,38px)/1.05 'Barlow Condensed',sans-serif}
+.when small{display:block}.when b{font-weight:600}
+.chev{width:12px;height:12px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .35s var(--ease)}[aria-expanded=true] .chev{transform:rotate(225deg)}
+.more{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--ease),visibility .45s}.more.on{grid-template-rows:1fr;visibility:visible}.more>div{overflow:hidden}
+.more .pad{padding:10px 12px 34px 96px}.facts{display:flex;gap:12px 32px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.crew{display:grid;grid-template-columns:auto 1fr;gap:12px 26px}.crew div{display:flex;flex-wrap:wrap;gap:4px 20px}.crew a,.crew span{color:var(--c);font-weight:600;text-decoration:none}.crew a:hover{text-decoration:underline}
+.ready{background:linear-gradient(170deg,var(--night),var(--dusk) 60%)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:72px}.two h3{font-size:26px;margin-bottom:8px}.two>div>p{margin-bottom:18px;color:var(--soft)}
+.fix a{display:grid;grid-template-columns:44px minmax(0,150px) 1fr;gap:14px;align-items:center;padding:10px 0;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.14);transition:padding .3s var(--ease)}.fix a:hover{padding-left:12px}.fix img,.fix .noimg{width:44px;height:44px}.fix b{color:var(--c);font-weight:600;font-size:18px}
+.vault{display:grid;grid-template-columns:118px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14)}.pips{display:flex;gap:5px}.pips i{width:30px;height:34px;clip-path:var(--hex);background:rgba(255,255,255,.17)}.pips i.on{background:var(--volt)}.vault p{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center}.vault p span{color:var(--c);font-weight:600}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr);gap:56px}.boss>button{grid-template-columns:40px minmax(0,1fr) auto 14px;gap:12px;padding:14px 0}.boss>button:hover{padding-left:0}.when:not(.top){display:none}.more .pad{padding:6px 0 28px}.crew{grid-template-columns:1fr;gap:4px}.crew div{margin-bottom:12px}.fix a{grid-template-columns:44px minmax(0,1fr)}.fix a span:last-child{grid-column:2}.chev{width:9px;height:9px}}
+@media(min-width:901px){.when.top{display:none}}
+</style>
+<main>
+<div class="in head"><h1>Raids</h1><p class="lead">Every first kill and the people who got it. Open a boss to see the line-up.</p></div>
+<section class="in" style="padding-bottom:96px"><div class="seg tabs" id="tabs" role="group" aria-label="Raid"></div><p class="lead" id="about" style="margin-bottom:16px"></p><div id="bosses"></div></section>
+<section class="sec ready"><div class="in"><h2>Ready for raid night?</h2><p class="lead" id="next2"></p><div class="two"><div><h3>Fix before we pull</h3><p>Enchants and gems still missing on the raid team.</p><div class="fix" id="fix"></div></div><div><h3>Weekly vault from dungeons</h3><p>One, four and eight dungeons each open a choice.</p><div id="vault"></div></div></div></div></section>
+</main>
+<script>
+if(!D||!G)document.querySelector('main').innerHTML='<div class="gone"><h2>The raid history did not load</h2><p>Reload the page to try again.</p></div>';
+else{
+ const{M,cur}=guildData(),by=Object.fromEntries(M.map(m=>[m.n,m]));
+ const R=G.raids.filter(r=>r.slug===cur||G.kills.some(k=>k.r===r.slug)).sort((a,b)=>(b.slug===cur)-(a.slug===cur)||b.start.localeCompare(a.start)||b.encounters.length-a.encounters.length);
+ let[r0,b0]=location.hash.slice(1).split('/'),sel=R.some(r=>r.slug===r0)?r0:R[0].slug;
+ const K=(b,d)=>G.kills.find(k=>k.r===sel&&k.b===b&&k.d===d),short=t=>day(t,{day:'numeric',month:'short',year:'numeric'});
+ const nice=new Set(M.map(m=>m.n));
+ function crew(k){const roles={tank:'Tanks',healing:'Healers',dps:'Damage'};return `<div class="crew">${Object.entries(roles).map(([r,n])=>{const L=k.who.filter(w=>(w[2]||'dps').toLowerCase()===r||(r==='healing'&&/heal/i.test(w[2])));return L.length?`<b>${n}</b><div>${L.map(w=>nice.has(w[0])?`<a href="roster.html#active=0&q=${encodeURIComponent(w[0])}" style="--c:${COLORS[w[1]]||'#fff'}">${esc(w[0])}</a>`:`<span style="--c:${COLORS[w[1]]||'#fff'}">${esc(w[0])}</span>`).join('')}</div>`:''}).join('')}</div>`}
+ function inside(b,d){const k=K(b,d),o=Object.keys(DIFFS).filter(x=>K(b,x));return `<div class="facts"><div class="seg" role="group" aria-label="Difficulty">${o.map(x=>`<button data-d="${x}" aria-pressed="${x===d}">${DIFFS[x]}</button>`).join('')}</div><span>${day(k.t)}</span><span>${Math.floor(k.ms/6e4)} min ${Math.round(k.ms/1e3)%60} s fight</span>${k.il?`<span>Item level ${k.il}</span>`:''}</div>${crew(k)}`}
+ function draw(open){
+  const r=R.find(r=>r.slug===sel),p=D.raids[sel];
+  $('tabs').innerHTML=R.map(r=>`<button data-r="${r.slug}" aria-pressed="${r.slug===sel}">${esc(rname(r.slug))}</button>`).join('');
+  const rk=rankOf(sel);
+  $('about').textContent=(p?best([p.total_bosses,p.normal_bosses_killed,p.heroic_bosses_killed,p.mythic_bosses_killed])||'No kills yet':'')+(rk?`, ${nth(rk)} on Kazzak`:'')+'.';
+  $('bosses').innerHTML=r.encounters.map((b,i)=>{const top=Object.keys(DIFFS).find(d=>K(b.slug,d));return `<div class="boss rise" id="${b.slug}"><button aria-expanded="false" ${top?'':'disabled'}><span class="hex ${top==='mythic'||top==='heroic'?top:''}">${i+1}</span><h3>${esc(b.name)}</h3>${Object.entries(DIFFS).map(([d,n])=>`<span class="when">${K(b.slug,d)?`<small>${n}</small><b>${short(K(b.slug,d).t)}</b>`:`<small>${n}</small><span class="soft">Not yet</span>`}</span>`).join('')}<span class="when top"><b>${top?DIFFS[top]:'Not yet'}</b></span><i class="chev"></i></button><div class="more"><div><div class="pad">${top?inside(b.slug,top):''}</div></div></div></div>`}).join('');
+  if(open&&$(open)&&K(open,Object.keys(DIFFS).find(d=>K(open,d)))){toggle($(open),true);$(open).scrollIntoView({block:'center'})}
+ }
+ const toggle=(el,on)=>{const b=el.firstElementChild,v=on??b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',v);b.nextElementSibling.classList.toggle('on',v)};
+ $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){sel=b.dataset.r;history.replaceState(null,'','#'+sel);draw();$('tabs').querySelector('[aria-pressed=true]').focus()}};
+ $('bosses').onclick=e=>{const d=e.target.closest('[data-d]'),el=e.target.closest('.boss');if(d){const p=d.closest('.pad');p.innerHTML=inside(el.id,d.dataset.d);p.querySelector('[aria-pressed=true]').focus()}else if(e.target.closest('.boss>button'))toggle(el)};
+ draw(b0);
+ const n=nextRaid();$('next2').textContent=n?(n.on?'Tonight is raid night.':'Next raid: '+day(n.s,{weekday:'long',day:'numeric',month:'long'})+' at '+SITE.raid.start+':00 server time.'):'';
+ const team=M.filter(m=>m.active&&!m.low&&SITE.teamRanks.includes(m.rank)),todo=team.filter(m=>m.miss.length||m.holes).sort((a,b)=>b.miss.length+b.holes-a.miss.length-a.holes);
+ $('fix').innerHTML=todo.length?todo.map(m=>`<a href="roster.html#q=${encodeURIComponent(m.n)}" style="--c:${m.c}">${pic(m.img)}<b>${esc(m.n)}</b><span>${[m.miss.length?'Enchant '+m.miss.map(s=>SLOTS[s].toLowerCase()).join(', '):'',m.holes?m.holes+(m.holes>1?' empty gem sockets':' empty gem socket'):''].filter(Boolean).join('. ')}</span></a>`).join(''):`<p>All ${team.length} raiders are enchanted and gemmed.</p>`;
+ const slots=m=>{const n=m.W.week.length;return n>=8?3:n>=4?2:n?1:0};
+ $('vault').innerHTML=[3,2,1,0].map(s=>[s,team.filter(m=>slots(m)===s)]).filter(x=>x[1].length).map(([s,L])=>`<div class="vault"><div class="pips" role="img" aria-label="${s} of 3">${[1,2,3].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div><p>${s===0&&L.length===team.length?'Nobody has run a dungeon since Wednesday’s reset.':L.map(m=>`<span style="--c:${m.c}">${esc(m.n)}</span>`).join('')}</p></div>`).join('');
+}
+</script>

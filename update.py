@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import blizzard
+import site_data
 
 REGION, REALM, GUILD = 'eu', 'kazzak', 'Fugitives'
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -64,6 +65,10 @@ def main():
     if os.path.exists(path):
         t = open(path, encoding='utf-8').read()
         old = {(p['n'], p['realm']): p for p in json.loads(t[t.index('{'):t.rindex('}') + 1])['members']}
+    try:
+        site_data.collect(get, guild, HERE)
+    except Exception as e:
+        print(f'::warning::News and kills were not updated ({type(e).__name__}: {e})')
     failed = []
     def one(m):
         b = m['character']; t0 = time.time()

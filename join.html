@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join us, Fugitives</title>
+<meta name="description" content="Fugitives is recruiting for mythic raiding on Kazzak EU. See when we raid and how to apply.">
+<meta property="og:title" content="Join us, Fugitives"><meta property="og:description" content="Fugitives is recruiting for mythic raiding on Kazzak EU. See when we raid and how to apply."><meta property="og:image" content="https://fugitives-guild.github.io/roster/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121214">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.top{background:linear-gradient(180deg,var(--night),var(--dusk) 70%,var(--ink));overflow:clip}
+.top .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:end;min-height:min(78vh,760px)}
+.top .txt{padding:84px 0 96px;align-self:center}.top .lead{margin:20px 0 32px;color:var(--text)}
+.bob{position:relative;display:grid;justify-items:center;background:none;border:0;padding:0}.bob video,.bob img{height:min(64vh,620px);width:auto;transition:transform .5s var(--ease);transform-origin:50% 100%}.bob:hover video,.bob:hover img{transform:scale(1.03) rotate(-1.5deg)}
+.say{background:var(--volt);color:var(--ink);padding:14px 20px;font-weight:600;font-size:19px;max-width:310px;text-align:left;position:relative;margin-bottom:12px;min-height:86px;display:grid;align-items:center}.say:after{content:'';position:absolute;left:44%;top:100%;border:14px solid transparent;border-top-color:var(--volt);border-bottom:0}
+.want{padding:clamp(56px,7vw,96px) 0;background:var(--volt);color:var(--ink)}.want h2{font-size:clamp(40px,6.4vw,92px);max-width:16ch}.want p{font-size:clamp(20px,2vw,26px);font-weight:500;margin:20px 0 30px;max-width:34ch}.want .btn{background:var(--ink);color:var(--text)}.want .btn:before{background:#fff}.want .btn:hover{color:var(--ink)}.want .btn:focus-visible{outline-color:var(--volt)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px}.pair h2{margin-bottom:24px}.pair p+p{margin-top:14px}
+.how{counter-reset:n;list-style:none;padding:0}.how li{counter-increment:n;display:grid;grid-template-columns:62px 1fr;gap:20px;padding:14px 0;align-items:center}.how li:before{content:counter(n);width:62px;height:70px;background:var(--volt);color:var(--ink);clip-path:var(--hex);display:grid;place-items:center;font:700 28px/1 'Barlow Condensed',sans-serif;transition:transform .4s var(--ease)}.how li:hover:before{transform:rotate(-10deg) scale(1.1)}
+.names{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.names button{background:var(--raise);border:1px solid var(--edge);min-height:44px;padding:0 16px;font-weight:600;transition:background .2s,color .2s}.names button:hover{background:var(--volt);color:var(--ink)}
+.t{font:700 clamp(40px,5vw,68px)/1 'Barlow Condensed',sans-serif;color:var(--volt)}
+@media(max-width:900px){.top .in,.pair{grid-template-columns:minmax(0,1fr);gap:40px}.top .txt{padding:56px 0 0}.bob video,.bob img{height:380px}.pair{gap:64px}}
+</style>
+</head>
+<body>
+<header id="nav"></header>
+<main>
+<section class="top"><div class="in"><div class="txt"><h1>Run with us</h1><p class="lead">A stable team of experienced raiders pushing Mythic on two evenings a week. We come prepared, we don’t waste your time, and we keep the drama out of it.</p><div class="acts"><a class="btn" href="#how">How to join</a><span id="dc"></span></div></div>
+<button class="bob" id="bob" aria-label="Hear from Boblin"><span class="say" id="say" aria-live="polite">You there! Can you stand in the right place for six minutes?</span><img src="assets/boblin.webp" alt="Boblin the goblin"></button></div></section>
+<section class="want"><div class="in"><h2>We’re always looking for skilled players</h2><p>Think you have what it takes? Contact us.</p><a class="btn" href="#names">Contact an officer</a></div></section>
+<section class="sec"><div class="in pair"><div class="rise"><h2>When we raid</h2><p class="t" id="days"></p><p id="local" class="lead" style="margin:14px 0 0"></p></div><div class="rise"><h2>House rules</h2><p>Respect each other. Keep chat and voice free of drama.</p><p>Help when someone asks, and ask when you need it.</p><p>If something bothers you, bring it to an officer with an idea for fixing it.</p></div></div></section>
+<section class="sec" id="how" style="padding-top:0"><div class="in"><h2 style="margin-bottom:20px">How to join</h2><ol class="how"><li><div><h3>Message an officer on Discord</h3><div class="names" id="names"></div><p id="copied" class="soft" aria-live="polite" style="margin-top:8px">Press a name to copy their Discord username.</p></div></li><li><div><h3>Tell us what you play</h3><p>Your character name, spec, item level and a recent log if you have one.</p></div></li><li><div><h3>Raid with us as a Trial</h3><p>Be active, be prepared and fit in, and you’ll be promoted to Raider.</p></div></li></ol></div></section>
+</main>
+<footer id="foot-site"></footer>
+<script>for(const f of['data','guild'])document.write('<script src="'+f+'.js?'+Math.floor(Date.now()/3e5)+'"><\/script>')</script>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+$('dc').outerHTML=talk();
+const z=nextRaid(),two=h=>String(h).padStart(2,'0')+':00';
+$('days').textContent=SITE.raid.days.map(d=>['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d]).join(' and ');
+const lt=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+$('local').textContent=`${two(SITE.raid.start)} to ${two(SITE.raid.end)} server time`+(z&&lt(z.s)!==two(SITE.raid.start)?`, which is ${lt(z.s)} to ${lt(z.e)} where you are.`:'.');
+$('names').innerHTML=SITE.officers.map(([n,d])=>`<button data-d="${esc(d)}">${esc(n)}</button>`).join('');
+$('names').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;navigator.clipboard.writeText(d).then(()=>$('copied').textContent=`${b.textContent}’s Discord name, ${d}, is copied. Paste it into Discord’s Add Friend box.`,()=>$('copied').textContent=`Copying is blocked here. ${b.textContent} is ${d} on Discord.`)};
+const LINES=['You there! Can you stand in the right place for six minutes?','Bring flasks. The good ones. I drank the others.','I used to lead raids. Then they found the explosives.','Healers get the seat closest to the campfire.','Enchant your boots. I check boots.'];let li=0;
+$('bob').onclick=()=>{li=(li+1)%LINES.length;$('say').textContent=LINES[li];if(!calm)$('say').animate([{transform:'scale(.92)'},{transform:'scale(1.04)'},{transform:'none'}],{duration:320,easing:'ease-out'})};
+if(!calm&&!/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent)){const v=document.createElement('video');Object.assign(v,{src:'assets/boblin.webm',muted:true,loop:true,autoplay:true,playsInline:true});v.setAttribute('aria-hidden','true');v.addEventListener('playing',()=>{$('bob').querySelector('img')?.remove();$('bob').append(v)},{once:true});v.play().catch(()=>{})}
+</script>
+</body>
+</html>

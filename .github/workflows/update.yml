@@ -26,7 +26,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Get the last published roster as a fallback
-        run: curl -fsS -m 30 -o data.js "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/data.js" || rm -f data.js
+        run: |
+          for f in data guild; do curl -fsS -m 30 -o $f.js "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/$f.js" || rm -f $f.js; done
       - name: Collect the roster
         env:
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
@@ -35,7 +36,9 @@ jobs:
       - name: Build the page
         run: |
           test -s data.js
-          mkdir site && cp -r index.html data.js assets site/
+          test -s guild.js
+          python build.py
+          mkdir site && cp -r *.html *.js site.css assets site/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
