@@ -82,16 +82,17 @@ h3{font-size:18px;margin:22px 0 8px;font-weight:600}
 .raid{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,auto);gap:6px 20px}
 footer{padding:20px 0;color:var(--soft);font-size:14px;max-width:80ch}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:1240px){.c-rank,.c-score{display:none}}
-@media(max-width:1000px){
+@media(max-width:1400px){.c-rank,.c-score{display:none}}
+@media(max-width:1190px){
  .wrap{grid-template-columns:minmax(0,1fr);padding:0 16px 40px;gap:0}.top{padding:20px 16px}.fresh{margin-left:0}
  #openFilters{display:inline-block}
  aside{display:none;position:static;max-height:none}aside.open{display:block}
 }
-@media(max-width:760px){
+@media(max-width:890px){
  .c-role,.c-keys,.c-raid{display:none}.top img{width:220px;height:60px}.seg{margin-left:0}
  td,thead button{padding-left:6px;padding-right:6px}td:first-child{white-space:normal}.dh,.db{padding-left:18px;padding-right:18px}
 }
+@media(max-width:480px){.who{gap:8px}.who img,.noimg{width:32px;height:32px}.who b,.who small{overflow-wrap:anywhere}td{white-space:normal}thead button{white-space:normal}td,thead button{padding-left:4px;padding-right:4px}}
 @media(prefers-reduced-motion:no-preference){dialog[open]{animation:in .22s ease-out}@keyframes in{from{transform:translateX(60px);opacity:0}}}
 </style>
 </head>
