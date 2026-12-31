@@ -1,4 +1,4 @@
-"""Writes the five pages from one shared frame. Run it after changing anything in pages/."""
+"""Writes the pages from one shared frame. Run it after changing anything in pages/."""
 import os, re
 here = os.path.dirname(os.path.abspath(__file__))
 FONT = '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">'
@@ -16,7 +16,7 @@ def build():
 <title>{title.strip()}</title>
 <meta name="description" content="{desc.strip()}">
 <meta property="og:title" content="{title.strip()}"><meta property="og:description" content="{desc.strip()}"><meta property="og:image" content="https://fugitives-guild.github.io/roster/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#121214">
+{'<meta name="robots" content="noindex">' if f == 'recruit.html' else ''}<meta name="theme-color" content="#121214">
 <link rel="icon" href="assets/icon.svg">
 {FONT}
 <link rel="stylesheet" href="site.css">

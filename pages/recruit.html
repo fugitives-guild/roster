@@ -1,0 +1,79 @@
+<!-- Find players, Fugitives | Search players who are looking for a guild on Raider.IO and WoWProgress. -->
+<style>
+.desk{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:56px;align-items:start;padding-bottom:110px}
+.quick{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.txtb{background:none;border:0;padding:0 4px;min-height:42px;text-decoration:underline;text-underline-offset:4px;color:var(--soft)}.txtb:hover{color:var(--text)}
+.row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:center;border-top:1px solid var(--line);padding:9px 0}.row:last-child{border-bottom:1px solid var(--line)}
+.row>button{background:none;border:0;padding:0 0 0 14px;min-height:44px;text-align:left;font-weight:600;font-size:18px;color:var(--c);position:relative}
+.row>button:before{content:'';position:absolute;left:0;top:9px;bottom:9px;width:4px;background:var(--c);transition:width .25s var(--ease)}.row>button:hover:before{width:8px}
+.sp{display:flex;gap:8px;flex-wrap:wrap}
+.sp button{background:var(--raise);border:1px solid var(--line);min-height:44px;padding:0 16px;font-size:16px;transition:background .2s,color .2s,border-color .2s}
+.sp button:hover{border-color:var(--c)}.sp button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--ink);font-weight:600}
+.side{position:sticky;top:88px;display:grid;gap:18px}
+.side label,.side .lab{display:grid;gap:7px;font-weight:600;font-size:16px}
+.side input,.side select{background:var(--raise);border:1px solid var(--edge);min-height:46px;padding:0 12px;font-weight:400;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.goal{border-top:1px solid var(--line);padding-top:20px;display:grid;gap:12px}.goal h3{font-size:18px}
+.go{display:grid;gap:10px;border-bottom:1px solid var(--line);padding-bottom:22px}.go>.btn,.wp>.btn:only-child{width:100%}.go .btn.ghost{background:#2b2b31}
+#pick{font:700 30px/1.1 'Barlow Condensed',sans-serif;text-wrap:balance}
+.wp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wp>.btn:not(:only-child){min-height:44px;padding:0 16px;font-size:16px}.wp p{width:100%;font-weight:600;font-size:16px}.wp p+.btn:last-child{width:auto}
+@media(max-width:1000px){.desk{display:flex;flex-direction:column;align-items:stretch;gap:22px}.side{display:contents}
+ .go{order:9;position:sticky;bottom:0;z-index:15;margin:0 -18px;background:rgba(18,18,20,.95);backdrop-filter:blur(12px);border:0;border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom));grid-template-columns:1fr 1fr;align-items:center}#pick{grid-column:1/-1;font-size:22px}.go .btn{padding:0 12px;font-size:16px}
+ #rio2:not([hidden])+.wp{grid-column:1/-1}.wp{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.wp p{display:none}.wp>.btn{flex:none}.wp>.btn:only-child{flex:1}}
+@media(max-width:560px){.o{display:none}.row{grid-template-columns:minmax(0,1fr);gap:4px;padding:10px 0 14px}}
+</style>
+<main><div class="in">
+<div class="head"><h1>Find players</h1><p class="lead">Pick the specs we need, then open the players who are looking for a guild right now.</p></div>
+<div class="desk">
+<section aria-label="Specs"><div class="quick"><div class="seg" id="roles" role="group" aria-label="Pick a whole role"><button data-r="T">All tanks</button><button data-r="H">All healers</button><button data-r="D">All DPS</button></div><button class="txtb" id="clear">Clear</button></div><div id="list"></div></section>
+<form class="side" id="f" aria-label="Filters">
+ <div class="go"><p id="pick" aria-live="polite"></p><a class="btn" id="rio" target="_blank" rel="noopener"><span class="o">Open on&nbsp;</span>Raider.IO</a><a class="btn" id="rio2" target="_blank" rel="noopener" hidden><span class="o">Open on&nbsp;</span>Raider.IO, part 2</a><div class="wp" id="wp"></div></div>
+ <div class="two"><label>Item level from<input id="il" type="number" inputmode="numeric" min="0" max="999" placeholder="Any"></label><label>M+ score from<input id="sc" type="number" inputmode="numeric" min="0" max="9999" step="100" placeholder="Any"></label></div>
+ <label><span id="rl">Raid progress</span><select id="pr"></select></label>
+ <label>Posted<select id="ag"><option value="">Any time</option><option value="3">In the last 3 days</option><option value="7">In the last week</option><option value="14">In the last 2 weeks</option></select></label>
+ <div class="goal"><h3>Only on WoWProgress</h3><div class="two"><label>Language<select id="la"><option value="">Any</option></select></label><label>Raids a week<select id="rw"><option value="">Any</option></select></label></div><small id="note"></small></div>
+</form>
+</div>
+</div></main>
+<script>
+// Spec numbers are the game's own. T tank, H healer, D damage.
+const SPECS={'Death Knight':[[250,'Blood','T'],[251,'Frost','D'],[252,'Unholy','D']],'Demon Hunter':[[577,'Havoc','D'],[581,'Vengeance','T'],[1480,'Devourer','D']],'Druid':[[102,'Balance','D'],[103,'Feral','D'],[104,'Guardian','T'],[105,'Restoration','H']],'Evoker':[[1467,'Devastation','D'],[1468,'Preservation','H'],[1473,'Augmentation','D']],'Hunter':[[253,'Beast Mastery','D'],[254,'Marksmanship','D'],[255,'Survival','D']],'Mage':[[62,'Arcane','D'],[63,'Fire','D'],[64,'Frost','D']],'Monk':[[268,'Brewmaster','T'],[270,'Mistweaver','H'],[269,'Windwalker','D']],'Paladin':[[65,'Holy','H'],[66,'Protection','T'],[70,'Retribution','D']],'Priest':[[256,'Discipline','H'],[257,'Holy','H'],[258,'Shadow','D']],'Rogue':[[259,'Assassination','D'],[260,'Outlaw','D'],[261,'Subtlety','D']],'Shaman':[[262,'Elemental','D'],[263,'Enhancement','D'],[264,'Restoration','H']],'Warlock':[[265,'Affliction','D'],[266,'Demonology','D'],[267,'Destruction','D']],'Warrior':[[71,'Arms','D'],[72,'Fury','D'],[73,'Protection','T']]};
+const LANGS={en:'English',de:'German',fr:'French',es:'Spanish',ru:'Russian',da:'Danish',nl:'Dutch',fi:'Finnish',el:'Greek',hu:'Hungarian',it:'Italian',no:'Norwegian',pl:'Polish',pt:'Portuguese',ro:'Romanian',sv:'Swedish',tr:'Turkish',ar:'Arabic'};
+const all=Object.entries(SPECS).flatMap(([c,s])=>s.map(([id,n,r])=>({id,n,r,c})));
+// The current raid and Mythic+ season come from the roster data, so they move on by themselves.
+const raid=D&&G?guildData().cur:'',total=raid&&D.raids[raid]?.total_bosses||0,season=(JSON.stringify(D?.members||'').match(/season-[a-z]+-\d+/)||[])[0]||'';
+$('list').innerHTML=Object.entries(SPECS).map(([c,s])=>`<div class="row" style="--c:${COLORS[c]}"><button type="button" data-c="${c}" aria-label="All ${c} specs">${c}</button><div class="sp">${s.map(([id,n])=>`<button type="button" data-s="${id}" aria-pressed="false" aria-label="${n} ${c}">${n}</button>`).join('')}</div></div>`).join('');
+$('la').innerHTML+=Object.entries(LANGS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('rw').innerHTML+=[1,2,3,4,5].map(n=>`<option value="${n}">${n}</option>`).join('');
+if(total){$('rl').textContent=rname(raid)+' progress';
+ $('pr').innerHTML='<option value="">Any</option>'+['heroic','mythic'].map(d=>Array.from({length:total},(_,i)=>`<option value="${d}-${i+1}">${i+1}/${total} ${DIFFS[d]} or better</option>`).join('')).join('')}else $('pr').closest('label').hidden=true;
+if(!season)$('sc').closest('label').hidden=true;
+const F=['il','sc','pr','ag','la','rw'];let S=new Set();
+const load=()=>{const q=new URLSearchParams(location.hash.slice(1));S=new Set((q.get('spec')||'').split('.').map(Number).filter(i=>all.some(a=>a.id===i)));F.forEach(k=>$(k).value=q.get(k)||'')};
+function draw(){
+ const on=all.filter(a=>S.has(a.id)),cls=[...new Set(on.map(a=>a.c))],v=Object.fromEntries(F.map(k=>[k,$(k).value]));
+ document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',S.has(+b.dataset.s)));
+ document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',all.every(a=>a.r!==b.dataset.r||S.has(a.id))));
+ $('pick').textContent=!on.length?'Every spec':on.length<4?on.map(a=>a.n+' '+a.c).join(', '):on.length+' specs';
+ const R='recruitment.guild_raids.',P=R+'profile.published_at',q=['region[0][eq]=eu',P+'[0][gte]=0'];
+ if(v.ag)q.push(P+'[0][lte]='+v.ag);
+ if(+v.il>0)q.push('itemLevelEquipped[0][gte]='+ +v.il);
+ if(v.pr){const[d,n]=v.pr.split('-');q.push(`raiding.${raid}.${d}.progress[0][gte]=${n}`)}
+ if(+v.sc>0&&season)q.push(`mplus.${season}.all.score[0][gte]=${+v.sc}`);
+ // Raider.IO ignores a link with more than 20 specs, so whole roles use its role filter and other long picks are split in two.
+ const m=R+'main_character.',full='THD'.split('').filter(r=>all.every(a=>a.r!==r||S.has(a.id))),roles=on.every(a=>full.includes(a.r));
+ const go=l=>'https://raiderio.com/search?'+['type=character',...l,...q].join('&')+`&sort[${P}]=desc`,ids=l=>l.map((a,i)=>`${m}mainspec_ids[${i}][eq]=${a.id}`);
+ const long=!roles&&on.length>20;
+ $('rio').href=go(roles?full.length===3?[]:full.map((r,i)=>`${m}main_roles[${i}][eq]=${{T:'tank',H:'healer',D:'dps'}[r]}`):ids(on.slice(0,20)));
+ $('rio2').hidden=!long;if(long)$('rio2').href=go(ids(on.slice(20)));
+ const w=c=>'https://www.wowprogress.com/gearscore/eu'+(c?'/class.'+(c==='Demon Hunter'?'demon_hunter':c.replace(' ','').toLowerCase()):'')+'?lfg=1'+(v.rw?'&raids_week='+v.rw:'')+(v.la?'&lang='+v.la:'')+'&sortby=ts';
+ const list=cls.length&&cls.length<13?cls:[''];
+ $('wp').innerHTML=(list.length>1?'<p>Open on WoWProgress</p>':'')+list.map(c=>`<a class="btn ghost" href="${esc(w(c))}" target="_blank" rel="noopener"${c?` aria-label="${c}s on WoWProgress"`:''}>${list.length>1?c:'<span class="o">Open on&nbsp;</span>WoWProgress'}</a>`).join('');
+ $('note').textContent='WoWProgress can’t filter by spec, item level, score or progress, so it shows everyone of that class. Newest posts come first.';
+ const h=new URLSearchParams();if(S.size)h.set('spec',[...S].join('.'));F.forEach(k=>v[k]&&h.set(k,v[k]));history.replaceState(null,'',h.size?'#'+h:location.pathname+location.search)}
+const flip=ids=>{const full=ids.every(i=>S.has(i));ids.forEach(i=>full?S.delete(i):S.add(i));draw()};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;flip(b.dataset.s?[+b.dataset.s]:SPECS[b.dataset.c].map(s=>s[0]))};
+$('roles').onclick=e=>{const r=e.target.dataset.r;if(r)flip(all.filter(a=>a.r===r).map(a=>a.id))};
+$('clear').onclick=()=>{S.clear();F.forEach(k=>$(k).value='');draw()};
+$('f').oninput=draw;$('f').onsubmit=e=>e.preventDefault();addEventListener('hashchange',()=>{load();draw()});load();draw();
+</script>
