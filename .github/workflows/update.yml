@@ -1,0 +1,45 @@
+name: Update roster
+on:
+  schedule:
+    - cron: '17 * * * *'   # every hour, away from the busy full hour
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write            # only used to keep the hourly schedule switched on
+concurrency:
+  group: roster
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Get the last published roster as a fallback
+        run: curl -fsS -m 30 -o data.js "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/data.js" || rm -f data.js
+      - name: Collect the roster
+        run: python update.py || echo "::warning::Update failed, keeping the last roster"
+      - name: Build the page
+        run: |
+          test -s data.js
+          mkdir site && cp -r index.html data.js assets site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5
+      - name: Keep the schedule on
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update.yml/enable"

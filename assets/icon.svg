@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!-- Generator: Adobe Illustrator 31.0.1, SVG Export Plug-In . SVG Version: 9.03 Build 0)  -->
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 1024 1024" enable-background="new 0 0 1024 1024" xml:space="preserve">
+<g id="Preview_backgrounds__x28_not_exported_x29_">
+</g>
+<g id="Logo_artwork">
+	<g id="Icon_x2C__dark">
+		<rect id="Tile_00000116213036418236180340000004987835165541396352_" fill="#121214" width="1024" height="1024"/>
+		<g id="Mark__x28_small_sizes_x29__00000159445218520656964090000004856233227084720542_">
+			<polygon id="Hexagon_1_00000152976191526591895840000004362629942325952412_" fill="#E6F20D" points="311.4,712.628 
+				237.952,670.222 237.952,353.778 512,195.556 528.202,204.91 569.002,181.354 512,148.444 197.152,330.222 197.152,693.778 
+				311.4,759.739 			"/>
+			<polygon id="Hexagon_2_00000182509075805278019270000010142449293826912143_" fill="#E6F20D" points="753.4,287.817 
+				753.4,334.928 786.049,353.778 786.049,670.222 535.8,814.703 535.8,861.815 826.849,693.778 826.849,330.222 			"/>
+			<polygon id="F_00000147930700481502633260000002211120467832327852_" fill="#E6F20D" points="491.6,603.48 634.4,521.035 
+				634.4,402.035 491.6,484.48 491.6,409.68 709.2,284.049 709.2,151.449 355.6,355.6 355.6,899.6 491.6,821.08 			"/>
+			
+				<linearGradient id="F_stem_00000051360854498579036410000001976106205599049110_" gradientUnits="userSpaceOnUse" x1="151.6" y1="627.6" x2="695.6" y2="627.6" gradientTransform="matrix(-4.371139e-08 1 -1 -4.371139e-08 1051.2 204)">
+				<stop  offset="0" style="stop-color:#8FA300"/>
+				<stop  offset="1" style="stop-color:#B9C600"/>
+			</linearGradient>
+			
+				<polygon id="F_stem_00000082330783115107825040000008925958135732930186_" fill="url(#F_stem_00000051360854498579036410000001976106205599049110_)" points="
+				355.6,355.6 355.6,899.6 491.6,821.08 491.6,409.68 			"/>
+			
+				<linearGradient id="F_arm_00000166645714589102193620000004282714355337402247_" gradientUnits="userSpaceOnUse" x1="450.8044" y1="502.7576" x2="675.1956" y2="502.7576" gradientTransform="matrix(0.866 -0.5 0.5 0.866 -175.9511 348.8568)">
+				<stop  offset="0" style="stop-color:#E6F20D"/>
+				<stop  offset="1" style="stop-color:#FBFF7A"/>
+			</linearGradient>
+			
+				<polygon id="F_arm_00000075843470106202988030000013829349366851822474_" fill="url(#F_arm_00000166645714589102193620000004282714355337402247_)" points="
+				634.4,521.035 634.4,402.035 491.6,484.48 491.6,603.48 			"/>
+			
+				<linearGradient id="F_arm_00000129174123305276955240000015269599966683674279_" gradientUnits="userSpaceOnUse" x1="341.7691" y1="314.5647" x2="750.0711" y2="314.5647" gradientTransform="matrix(0.866 -0.5 0.5 0.866 -68.9543 303.7885)">
+				<stop  offset="0" style="stop-color:#E6F20D"/>
+				<stop  offset="1" style="stop-color:#FBFF7A"/>
+			</linearGradient>
+			
+				<polygon id="F_arm_00000163770767370415074220000016411258761899229096_" fill="url(#F_arm_00000129174123305276955240000015269599966683674279_)" points="
+				709.2,284.049 709.2,151.449 355.6,355.6 491.6,409.68 			"/>
+		</g>
+	</g>
+</g>
+</svg>
